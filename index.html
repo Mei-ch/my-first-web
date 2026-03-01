@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>MEI's Web App</title>
+    
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5; /* 背景色をやさしいグレーに */
+            transition: background-color 0.5s; /* 色が変わる時にふわっとさせる */
+        }
+
+        h1 {
+            color: #333;
+            font-size: 3rem;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50px; /* 角を丸くして今風に */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1); /* マウスを乗せると少し大きく */
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Hello, MEI!</h1>
+    <button class="btn" onclick="magic()">魔法をかける</button>
+
+    <script>
+        function magic() {
+            // 1. タイトルの文字を変える
+            const title = document.getElementById('title');
+            title.innerText = "✨ Magic Spelled! ✨";
+            title.style.color = "#ff6600";
+
+            // 2. 背景色をランダムに変える
+            const colors = ['#ffebee', '#e3f2fd', '#f1f8e9', '#fff3e0', '#f3e5f5'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+
+            // 3. コンソール（開発者ツール）にもメッセージを出す
+            console.log("MEIが魔法を使いました！現在の背景色: " + randomColor);
+        }
+    </script>
+</body>
+</html>
